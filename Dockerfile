@@ -2,7 +2,7 @@ FROM php:8.3-cli
 
 # Install MySQL client and required extensions
 RUN apt-get update && apt-get install -y \
-    mysql-client \
+    default-mysql-client \
     cron \
     && rm -rf /var/lib/apt/lists/*
 

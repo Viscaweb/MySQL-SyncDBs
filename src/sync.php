@@ -87,7 +87,7 @@ class DatabaseSync {
         $this->log("Testing $type database connection...");
         
         $command = sprintf(
-            'mysql -h%s -u%s -p%s -P%s -e "SELECT 1;" 2>/dev/null',
+            'mysql -h%s -u%s -p%s -P%s --skip-ssl -e "SELECT 1;" 2>/dev/null',
             escapeshellarg($host),
             escapeshellarg($user),
             escapeshellarg($pass),
@@ -110,7 +110,7 @@ class DatabaseSync {
         $this->log("Creating dump for database: $database");
         
         $command = sprintf(
-            'mysqldump -h%s -u%s -p%s -P%s --single-transaction --routines --triggers %s > %s',
+            'mysqldump -h%s -u%s -p%s -P%s --skip-ssl --single-transaction %s > %s',
             escapeshellarg($this->sourceHost),
             escapeshellarg($this->sourceUser),
             escapeshellarg($this->sourcePass),
@@ -134,7 +134,7 @@ class DatabaseSync {
         $this->log("Importing database: $database to destination");
         
         $command = sprintf(
-            'mysql -h%s -u%s -p%s -P%s %s < %s',
+            'mysql -h%s -u%s -p%s -P%s --skip-ssl %s < %s',
             escapeshellarg($this->destHost),
             escapeshellarg($this->destUser),
             escapeshellarg($this->destPass),
